@@ -2,6 +2,7 @@ RAID(Redundant Array of independent/inexpensive Disk)
 여러 개의 저장장치를 묶어 대용량 고성능 저장 장치 한개를 만들어 분산/중복 저장하는 기술이다.  초기에는 '폐기하면 아깝고 단독으로 쓰기엔 성능이 부족한' (Inexpensive) 저장장치를 재활용할 목적으로 사용했다. 저장장치 기술이 발전한 현재는 inexpensive 보다는 independet로 해석하는 추세다. 여러 개의 디스크에 데이터를 저장하여 입출력 작업이 균형있게 분산되어 성능을 향상시키고, 장애 발생시 데이터를 복구할 수 있어 안전한 데이터 백업과 저장에 도움을 준다. 이렇듯 RAID의 주사용목적은 안정성(무정지 구현)과 고성능으로 구분될 수 있다. 무정지 구현을 극도로 추구하면 RAID-1, 고성능 구현을 극도로 추구하면 RAID-0이 되며, RAID 5~6은 둘사이에 적당히 타협한 형태, RAID10 같이 두가지 방식을 혼용하는 경우도 있다.
 
 
+
 ### RAID 구성방식
 - 스트라이핑(striping)
  - 연속된 데이터를 여러개의 디스크에 라운드 로빈 방식으로 기록하는 기술
@@ -31,7 +32,7 @@ RAID(Redundant Array of independent/inexpensive Disk)
 - RAID-3
   + 스트파이핑 + 하나의 디스크에 패리티 정보 저장
   + 패리티를 사용해 장애에 대한 확인과 수정을 할 수 있지만, 패리티 디스크  역시 정보저장이 필요하여 쓰기 속도에 영향을 끼치게 되고, 패리티 디스크의 병목현상 발생 가능성
-![Uploading image.png…]()
+  <img src = 'https://sindominio.net/apm/articulos/raid/ref/img/03.gif'>
 
   
 - RAID-4
@@ -39,19 +40,19 @@ RAID(Redundant Array of independent/inexpensive Disk)
   
 - RAID-5
   + 패리티를 여러개의 디스크에 분산하여 저장함
-  + 1개의 디스크에 장애가 발생해도 다른 디스크에 의해 복구가 되지만, 다수의 디스크에러에는  취약함.
-  ![업로드중..](blob:https://velog.io/715455d4-b7f4-469e-9635-125817cbc47c)
+  + 1개의 디스크에 장애가 발생해도 다른 디스크에 의해 복구가 되지만, 다수의 디스크 에러에는 취약함.
+  <img src = 'https://sindominio.net/apm/articulos/raid/ref/img/05.gif'>
 
 - RAID-6
-  - 하나의 패리티를 이중으로 분산저장하여 안정성을 높인 방식
+  - 하나의 패리티를 이중으로 분산 저장하여 안정성을 높인 방식
 
 - RAID-7
   - 하드웨어 컨트롤러에 내장되어있는 실시간 운영체제를 사용하여 구성하는 방식
-  ????이거 이해못함.
+
+
 - RAID-10
   - RAID-1 -> RAID-0
-  ![업로드중..](blob:https://velog.io/18253102-56ac-4254-a2b7-0bfd3a1256df)
-
+    <img src = 'https://sindominio.net/apm/articulos/raid/ref/img/10.gif'>
 
 - RAID-01
   - RAID-0 -> RAID-1
